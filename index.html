@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For My Jaan 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 50%, #ffe8d6 100%);
+      color: #5c3a47;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0.7;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.85; }
+      100% { transform: translateY(-110vh) rotate(25deg) scale(1.2); opacity: 0; }
+    }
+
+    .audio-controls {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid #ffb3c6;
+      color: #d6336c;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(214, 51, 108, 0.12);
+      transition: transform 0.15s ease;
+    }
+
+    .pill-btn:active { transform: scale(0.95); }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 2px solid #ffc2d1;
+      border-radius: 28px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(214, 51, 108, 0.16);
+      transition: all 0.35s ease;
+    }
+
+    .hidden { display: none !important; }
+
+    .emoji-hero {
+      font-size: 54px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 25px;
+      color: #d6336c;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #7d5260;
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, #ff4d88 0%, #ff758f 100%);
+      color: #fff;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 136, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .open-btn:active { transform: scale(0.96); }
+
+    .letter-box {
+      background: #fff8fa;
+      border: 1.5px dashed #ff8fa3;
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin: 14px 0 20px;
+      text-align: left;
+      line-height: 1.68;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #5c3a47;
+      max-height: 52dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .letter-box p { margin-bottom: 12px; }
+    .letter-box p:last-child { margin-bottom: 0; }
+
+    .question-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 19px;
+      color: #c9184a;
+      margin-bottom: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .yes-btn {
+      background: linear-gradient(135deg, #ff4d88 0%, #ff758f 100%);
+      color: #fff;
+      border: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 136, 0.3);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .no-btn {
+      background: #ffe5ec;
+      color: #a4133c;
+      border: 1.5px solid #ffb3c6;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .forgiven-msg {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #6d3b4e;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <div class="audio-controls">
+    <button class="pill-btn hidden" id="muteBtn" onclick="toggleMute()">🔊 Sound On</button>
+  </div>
+
+  <!-- Screen 1: Tap to Open -->
+  <div class="card" id="introCard">
+    <div class="emoji-hero">💌</div>
+    <h1>A Little Note For My Jaan</h1>
+    <p class="subtitle">Turn your volume up and tap below to open 🥺❤️</p>
+    <button class="open-btn" onclick="openLetter()">Tap to Open Your Letter 💖</button>
+  </div>
+
+  <!-- Screen 2: Apology Letter -->
+  <div class="card hidden" id="letterCard">
+    <div class="emoji-hero" style="font-size:44px;margin-bottom:6px;">🥺❤️</div>
+    <h1>I'm So Sorry, Jaan</h1>
+
+    <div class="letter-box">
+      <p>Jaan I am genuinely sorry for everything. I know I have hurt you and I know that just saying sorry is not going to make everything okay. I understand why you might have doubts about my words like specially after what happened before. But I really want you to know that I never want to be the reason behind your tears or your overthinking. I hate when you go through this because of my actions. I know I made a mistake and I am not going to make excuses for it.</p>
+
+      <p>I promise you that I won’t do this again. I don’t want to keep making mistakes and then come back to you with apologies. I want to change my actions and become someone you never have to doubt. I really want you to feel secure with me and that really matters to me alot, like alot and never feel like you have to question my loyalty.</p>
+
+      <p>I am yours bcha 🥺 and I genuinely mean that I don’t have any intentions of looking for someone else because I got a girl like you!! Somone who is super gorgeous 😍 super intelligent 🥹 super cute😽 and super caring 🥺 and someone i always wanted in my life. You are the prettiest girl I have ever seen and honestly nobody else has the place in my heart that you have.</p>
+
+      <p>I want to marry you and spend my entire life with you. I want to build a beautiful life together and experience everything with you. I see you as my future and the person I want beside me through everything. I love you more than I can explain🥺❤️✨🧿 and I know sometimes my actions fail to show that properly. But I want to work on myself and make sure you feel loved and respected every single day, I really request you that please give a chance to show you that I changed and that you really matter to me.</p>
+
+      <p>I am not asking you to forget everything immediately or blindly to trust my words ki bs meri sunlo but instead I want to earn that trust back and I am ready to do that. I just don’t want you to think that my love for you is not real because it is. You are the only girl I want and the only one I imagine my future with. I am truly sorry jaan and I promise I will not give you another reason to feel this way. I love you the most my prettiest girl ❤️🥺✨</p>
+    </div>
+
+    <div class="question-text">Will you forgive me, bcha? 🥺</div>
+    <div class="btn-row">
+      <button class="yes-btn" id="yesBtn" onclick="forgiveMe()">Forgive Me 💖</button>
+      <button class="no-btn" id="noBtn" onclick="shrinkNo()">No</button>
+    </div>
+  </div>
+
+  <!-- Screen 3: Forgiven Celebration -->
+  <div class="card hidden" id="forgivenCard">
+    <div class="emoji-hero">🥰💞</div>
+    <h1>Thank You My Jaan! ❤️</h1>
+    <p class="forgiven-msg">
+      You are my honeybunch, sugar plum, and my whole world. I promise to prove my love through my actions every single day. I love you the most! 🥺❤️✨🧿
+    </p>
+  </div>
+
+  <audio id="bgMusic" src="./cuppycake.mp3" loop preload="auto"></audio>
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const muteBtn = document.getElementById('muteBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    let isMuted = false;
+    let usingFallback = false;
+    let audioCtx = null;
+    let melodyTimer = null;
+    let noCount = 0;
+
+    const noTexts = [
+      "Are you sure? 🥺",
+      "Please jaan? 💔",
+      "Think again bcha 😭",
+      "Don't click no 🥺",
+      "Last chance... 🥹"
+    ];
+
+    function openLetter() {
+      document.getElementById('introCard').classList.add('hidden');
+      document.getElementById('letterCard').classList.remove('hidden');
+      muteBtn.classList.remove('hidden');
+      spawnBurst(18);
+      startAudio();
+    }
+
+    function startAudio() {
+      bgMusic.play().catch(() => {
+        usingFallback = true;
+        playFallbackMelody();
+      });
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      muteBtn.textContent = isMuted ? '🔇 Muted' : '🔊 Sound On';
+      bgMusic.muted = isMuted;
+    }
+
+    function shrinkNo() {
+      noCount++;
+      const yesScale = 1 + noCount * 0.24;
+      yesBtn.style.fontSize = `${17 + noCount * 3.5}px`;
+      yesBtn.style.padding = `${13 + noCount * 3}px ${26 + noCount * 6}px`;
+
+      if (noCount >= 6) {
+        noBtn.classList.add('hidden');
+      } else {
+        const noScale = Math.max(0.35, 1 - noCount * 0.13);
+        noBtn.style.transform = `scale(${noScale})`;
+        noBtn.textContent = noTexts[noCount - 1] || "No";
+      }
+    }
+
+    function forgiveMe() {
+      document.getElementById('letterCard').classList.add('hidden');
+      document.getElementById('forgivenCard').classList.remove('hidden');
+      spawnBurst(35);
+    }
+
+    function spawnHeart() {
+      const container = document.getElementById('heartsBg');
+      const heart = document.createElement('div');
+      const icons = ['💖', '💕', '💗', '💓', '❤️', '✨'];
+      heart.className = 'floating-heart';
+      heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (16 + Math.random() * 16) + 'px';
+      const duration = 4 + Math.random() * 4;
+      heart.style.animationDuration = duration + 's';
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+
+    function spawnBurst(count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(spawnHeart, i * 60);
+      }
+    }
+
+    setInterval(spawnHeart, 650);
+
+    // Music-box fallback if cuppycake.mp3 is not uploaded yet
+    function playFallbackMelody() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      audioCtx = new AudioContext();
+      const notes = [
+        [349.23, 0.32], [349.23, 0.32], [440.00, 0.32], [523.25, 0.32],
+        [440.00, 0.45], [349.23, 0.45], [392.00, 0.32], [392.00, 0.32],
+        [466.16, 0.32], [587.33, 0.32], [523.25, 0.65], [0, 0.25]
+      ];
+      let idx = 0;
+      function nextNote() {
+        if (!usingFallback) return;
+        const [freq, dur] = notes[idx % notes.length];
+        if (freq > 0 && !isMuted) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        }
+        idx++;
+        melodyTimer = setTimeout(nextNote, dur * 1000);
+      }
+      nextNote();
+    }
+  </script>
+</body>
+</html>
